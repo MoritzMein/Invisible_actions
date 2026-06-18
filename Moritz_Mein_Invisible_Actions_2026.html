@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Invisible Actions</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Invisible Actions</h1>
+</header>
+<h1 id="invisible-actions-gestengesteuerte-led-steuerung">Invisible
+Actions – Gestengesteuerte LED-Steuerung</h1>
+<h2 id="konzeptpapier-zur-kursarbeit-nr.-4">Konzeptpapier zur Kursarbeit
+Nr. 4</h2>
+<hr />
+<p><strong>Schüler:</strong> Moritz Mein<br />
+<strong>Kurs:</strong> IF 10 WPII<br />
+<strong>Lehrkraft:</strong> Schm.<br />
+<strong>Abgabedatum:</strong> 12. Juni 2026</p>
+<hr />
+<h2 id="projektbeschreibung">1. Projektbeschreibung</h2>
+<h3 id="wie-heißt-das-projekt">Wie heißt das Projekt?</h3>
+<p>Das Projekt trägt den Namen <strong>„Invisible Actions”</strong> – zu
+Deutsch: „Unsichtbare Aktionen”.</p>
+<h3 id="worum-geht-es">Worum geht es?</h3>
+<p>„Invisible Actions” ermöglicht die berührungslose Steuerung einer LED
+per Handgeste. Eine an den Computer angeschlossene Webcam erfasst in
+Echtzeit die Position der Finger. Die Software berechnet insbesondere
+den Abstand zwischen Daumen und Zeigefinger: Je weiter die Finger
+auseinander gehalten werden, desto heller leuchtet eine an einem
+ESP-32-Mikrocontroller angeschlossene LED. Zusätzlich erkennt das
+Programm festgelegte Handformen – etwa eine Faust, eine flache Hand oder
+spezifische Fingerkombinationen – und wertet bestimmte Gestenabfolgen
+als eine Art Eingabe-„Code”.</p>
+<p>Das System besteht aus zwei Teilen:</p>
+<ul>
+<li><strong>Computer-Seite (<code>main.py</code>):</strong>
+Python-Programm mit Webcam-Zugriff, Echtzeit-Handgestenerkennung mittels
+der MediaPipe-Bibliothek und serieller Kommunikation zum ESP-32</li>
+<li><strong>Mikrocontroller-Seite (<code>esp32_main.py</code>):</strong>
+MicroPython-Programm, das auf dem ESP-32 läuft, LED-Helligkeitsbefehle
+über USB empfängt und die LED per PWM-Signal ansteuert</li>
+</ul>
+<p>Dieses Projekt weicht – nach Absprache mit dem Lehrer – vom
+Calliope-Mini-Standard ab. Die geforderten Funktionen (Display-Anzeige,
+Sensoreingabe) sind in angepasster Form realisiert:</p>
+<table>
+<thead>
+<tr>
+<th>Calliope-Funktion</th>
+<th>Entsprechung im Projekt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LED-Matrix-Display</td>
+<td>OpenCV-Fenster mit Echtzeit-Texteinblendungen</td>
+</tr>
+<tr>
+<td>Buttons A/B</td>
+<td>Handgesten als Eingabemethode</td>
+</tr>
+<tr>
+<td>Sensor</td>
+<td>Fingerpositions-Tracking (Y-Koordinate) + Distanzmessung</td>
+</tr>
+<tr>
+<td>LED</td>
+<td>Externe LED am ESP-32, per PWM gedimmt</td>
+</tr>
+</tbody>
+</table>
+<h3 id="woher-stammt-die-idee">Woher stammt die Idee?</h3>
+<p>Die Idee entstand aus dem Interesse an berührungsloser
+Mensch-Computer-Interaktion, wie sie beispielsweise bei
+Gestensteuerungen in Spielekonsolen oder in der Medizintechnik
+eingesetzt wird. Als technischer Ausgangspunkt dienten Tutorials zur
+MediaPipe-Bibliothek von Google, die eine einfache Echtzeiterkennung von
+Handlandmarks ermöglicht. Die Kombination aus Computerbildverarbeitung
+und Hardware-Steuerung schien besonders spannend, da man damit physische
+Objekte „unsichtbar” – also berührungslos – steuern kann. Das Konzept
+wurde mit dem Lehrer abgesprochen und als genehmigte Abweichung vom
+Calliope-Standard eingereicht.</p>
+<hr />
+<h2 id="gliederung-des-quellcodes">2. Gliederung des Quellcodes</h2>
+<h3 id="display-anzeige-main.py">Display-Anzeige
+(<code>main.py</code>)</h3>
+<p>Das OpenCV-Fenster übernimmt die Funktion des Calliope-Displays.
+Verschiedene Informationen werden direkt in das Kamerabild
+eingeblendet:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Funktion</th>
+<th>Datei</th>
+<th>Zeilen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anzeige des erkannten Gestus-Status (z. B. „Flache Hand”)</td>
+<td>main.py</td>
+<td>142–143</td>
+</tr>
+<tr>
+<td>Anzeige des Fingerstatus-Arrays (z. B.
+<code>[1,1,1,0,0]</code>)</td>
+<td>main.py</td>
+<td>144–145</td>
+</tr>
+<tr>
+<td>Anzeige der Y-Koordinate der Zeigefingerspitze</td>
+<td>main.py</td>
+<td>177–181</td>
+</tr>
+<tr>
+<td>Anzeige der prozentualen Distanz zwischen Daumen und
+Zeigefinger</td>
+<td>main.py</td>
+<td>220–221</td>
+</tr>
+<tr>
+<td>Rendern und Öffnen des Anzeigefensters</td>
+<td>main.py</td>
+<td>224</td>
+</tr>
+<tr>
+<td>Hand-Skelett-Zeichnung (Punkte und Verbindungen)</td>
+<td>main.py</td>
+<td>100–106</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sound-ausgabe">Sound-Ausgabe</h3>
+<p>Das Projekt wurde in Absprache mit dem Lehrer als Abweichung vom
+Calliope-Standard genehmigt. Eine explizite Soundausgabe ist in der
+vorliegenden Version nicht implementiert; die visuelle Rückmeldung im
+Kamerabild (Farbwechsel des Anzeigetextes und Statuseinblendungen)
+übernimmt diese Funktion.</p>
+<h3 id="eingabe-gesten-als-eingabemedium">Eingabe (Gesten als
+Eingabemedium)</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Funktion</th>
+<th>Datei</th>
+<th>Zeilen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Erkennung von vier Handgesten (Faust, Flache Hand, Control,
+Swish)</td>
+<td>main.py</td>
+<td>109–139</td>
+</tr>
+<tr>
+<td>Kombo-Logik: Control → Faust innerhalb von 1,5 s = „Code
+eingegeben”</td>
+<td>main.py</td>
+<td>149–165</td>
+</tr>
+<tr>
+<td>Programm beenden mit ESC-Taste</td>
+<td>main.py</td>
+<td>227</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sensor-1-fingerposition-y-koordinate">Sensor 1 – Fingerposition
+(Y-Koordinate)</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Funktion</th>
+<th>Datei</th>
+<th>Zeilen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auslesen der Y-Position der Zeigefingerspitze (Landmark 8)</td>
+<td>main.py</td>
+<td>170–177</td>
+</tr>
+<tr>
+<td>Umrechnung in Pixel und Anzeige im Bild</td>
+<td>main.py</td>
+<td>172–181</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sensor-2-fingerabstand-distanzmessung">Sensor 2 – Fingerabstand
+(Distanzmessung)</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Funktion</th>
+<th>Datei</th>
+<th>Zeilen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auslesen der Koordinaten von Daumen (Landmark 4) und Zeigefinger
+(Landmark 8)</td>
+<td>main.py</td>
+<td>183–189</td>
+</tr>
+<tr>
+<td>Euklidische Distanzberechnung mit dem Satz des Pythagoras</td>
+<td>main.py</td>
+<td>192</td>
+</tr>
+<tr>
+<td>Umrechnung in Prozentwerte (0 % – 100 %)</td>
+<td>main.py</td>
+<td>197</td>
+</tr>
+<tr>
+<td>Berechnung des PWM-Wertes und Übertragung an den ESP-32</td>
+<td>main.py</td>
+<td>200–212</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="zeilenweise-erläuterung-des-quellcodes">3. Zeilenweise
+Erläuterung des Quellcodes</h2>
+<p>Erläutert werden die Zeilen <strong>109–145</strong> aus
+<code>main.py</code>. Dieser Abschnitt enthält die vollständige Logik
+zur Erkennung von Handgesten und bildet das Herzstück des Projekts.
+Leerzeilen werden nicht gezählt.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">109</span>  <span class="co"># Fingerzähler</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dv">110</span>  finger_status <span class="op">=</span> []</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>     </span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dv">112</span>  finger_top_ids <span class="op">=</span> [<span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">20</span>]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>     </span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="dv">114</span>  <span class="cf">if</span> hand_landmarks.landmark[<span class="dv">4</span>].x <span class="op">&lt;</span> hand_landmarks.landmark[<span class="dv">3</span>].x:</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="dv">115</span>     finger_status.append(<span class="dv">1</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="dv">116</span>  <span class="cf">else</span>:</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="dv">117</span>      finger_status.append(<span class="dv">0</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>     </span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="dv">119</span>  <span class="cf">for</span> <span class="bu">id</span> <span class="kw">in</span> finger_top_ids:</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="dv">120</span>      <span class="cf">if</span> hand_landmarks.landmark[<span class="bu">id</span>].y <span class="op">&lt;</span> hand_landmarks.landmark[<span class="bu">id</span> <span class="op">-</span> <span class="dv">2</span>].y:</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="dv">121</span>          finger_status.append(<span class="dv">1</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="dv">122</span>      <span class="cf">else</span>:</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="dv">123</span>          finger_status.append(<span class="dv">0</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>     </span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="dv">125</span>  <span class="cf">if</span> finger_status <span class="op">==</span> [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>]:</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="dv">126</span>      status <span class="op">=</span> <span class="st">&quot;Flache Hand&quot;</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="dv">127</span>      color <span class="op">=</span> (<span class="dv">0</span>, <span class="dv">255</span>, <span class="dv">0</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="dv">128</span>  <span class="cf">elif</span> finger_status <span class="op">==</span> [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>]:</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="dv">129</span>      status <span class="op">=</span> <span class="st">&quot;Faust&quot;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="dv">130</span>      color <span class="op">=</span> (<span class="dv">255</span>, <span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="dv">131</span>  <span class="cf">elif</span> finger_status <span class="op">==</span> [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>]:</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="dv">132</span>      status <span class="op">=</span> <span class="st">&quot;Control&quot;</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="dv">133</span>      color <span class="op">=</span> (<span class="dv">255</span>, <span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="dv">134</span>  <span class="cf">elif</span> finger_status <span class="op">==</span> [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>]:</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="dv">135</span>      status <span class="op">=</span> <span class="st">&quot;swish&quot;</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="dv">136</span>      color <span class="op">=</span> (<span class="dv">255</span>, <span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="dv">137</span>  <span class="cf">else</span>:</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="dv">138</span>      status <span class="op">=</span> <span class="st">&quot;&quot;</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="dv">139</span>      color <span class="op">=</span> (<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">255</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>     </span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="dv">141</span>  <span class="co"># Status oben links im Bild anzeigen</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="dv">142</span>  cv2.putText(image, status, (<span class="dv">10</span>, <span class="dv">30</span>),</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="dv">143</span>              cv2.FONT_HERSHEY_SIMPLEX, <span class="dv">1</span>, color, <span class="dv">2</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="dv">144</span>  cv2.putText(image, <span class="ss">f&quot;Fingers: </span><span class="sc">{</span>finger_status<span class="sc">}</span><span class="ss">&quot;</span>, (<span class="dv">10</span>, <span class="dv">60</span>),</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="dv">145</span>              cv2.FONT_HERSHEY_SIMPLEX, <span class="dv">1</span>, color, <span class="dv">2</span>)</span></code></pre></div>
+<hr />
+<p><strong>Zeile 110</strong> – <code>finger_status = []</code><br />
+Eine leere Liste wird angelegt. Sie speichert für jeden der fünf Finger,
+ob er gestreckt (Wert <code>1</code>) oder gebeugt (Wert <code>0</code>)
+ist. Am Ende enthält sie z. B. <code>[1, 1, 0, 0, 0]</code>.</p>
+<p><strong>Zeile 112</strong> –
+<code>finger_top_ids = [8, 12, 16, 20]</code><br />
+Die Nummern der Fingerspitzen-Landmarks für Zeige-, Mittel-, Ring- und
+kleinen Finger gemäß MediaPipe-Schema. Landmark 4 ist die Daumenspitze
+und wird gesondert behandelt, weil der Daumen seitlich steht.</p>
+<p><strong>Zeile 114</strong> –
+<code>if hand_landmarks.landmark[4].x &lt; hand_landmarks.landmark[3].x:</code><br />
+Für den <strong>Daumen</strong> wird die <strong>X-Achse</strong>
+verglichen: Ist die Daumenspitze (Landmark 4) weiter links als das
+vorletzte Gelenk (Landmark 3)? Beim Daumen funktioniert die Y-Methode
+der anderen Finger nicht, weil er horizontal absteht.</p>
+<p><strong>Zeile 115</strong> –
+<code>finger_status.append(1)</code><br />
+Der Daumen ist gestreckt – der Wert <code>1</code> wird der Liste
+hinzugefügt.</p>
+<p><strong>Zeilen 116–117</strong> –
+<code>else: finger_status.append(0)</code><br />
+Der Daumen ist eingeklappt – Wert <code>0</code> wird hinzugefügt.</p>
+<p><strong>Zeile 119</strong> –
+<code>for id in finger_top_ids:</code><br />
+Schleife über die vier verbleibenden Finger. <code>id</code> nimmt
+nacheinander die Werte 8, 12, 16 und 20 an.</p>
+<p><strong>Zeile 120</strong> –
+<code>if hand_landmarks.landmark[id].y &lt; hand_landmarks.landmark[id - 2].y:</code><br />
+Für jeden Finger: Liegt die Fingerspitze (z. B. Landmark 8)
+<strong>höher</strong> im Bild als das zweitletzte Gelenk (z. B.
+Landmark 6)? Im Koordinatensystem von MediaPipe zeigt die Y-Achse nach
+<strong>unten</strong>, daher bedeutet ein kleinerer Y-Wert eine höhere
+Position im Bild – der Finger ist also gestreckt.</p>
+<p><strong>Zeile 121</strong> –
+<code>finger_status.append(1)</code><br />
+Finger ist gestreckt, <code>1</code> wird hinzugefügt.</p>
+<p><strong>Zeilen 122–123</strong> –
+<code>else: finger_status.append(0)</code><br />
+Finger ist gebeugt, <code>0</code> wird hinzugefügt.</p>
+<p><strong>Zeile 125</strong> –
+<code>if finger_status == [1, 1, 1, 1, 1]:</code><br />
+Abgleich des vollständigen Arrays: Sind <strong>alle fünf
+Finger</strong> gestreckt? Das entspricht einer flachen Hand.</p>
+<p><strong>Zeilen 126–127</strong> – <code>status = "Flache Hand"</code>
+/ <code>color = (0, 255, 0)</code><br />
+Statustext wird gesetzt. Die Farbe Grün wird für die Textanzeige im Bild
+festgelegt. In OpenCV wird die Reihenfolge BGR (Blau, Grün, Rot)
+verwendet – <code>(0, 255, 0)</code> ist daher reines Grün.</p>
+<p><strong>Zeile 128</strong> –
+<code>elif finger_status == [0, 0, 0, 0, 0]:</code><br />
+Sind <strong>alle Finger</strong> eingeklappt? Das entspricht einer
+Faust.</p>
+<p><strong>Zeilen 129–130</strong> – <code>status = "Faust"</code> /
+<code>color = (255, 0, 0)</code><br />
+Blau in BGR-Notation.</p>
+<p><strong>Zeile 131</strong> –
+<code>elif finger_status == [0, 1, 1, 0, 0]:</code><br />
+Zeige- und Mittelfinger gestreckt, alle anderen eingeklappt – die
+sogenannte <strong>Control-Geste</strong> (zwei ausgestreckte Finger wie
+ein „Schwur”).</p>
+<p><strong>Zeilen 132–133</strong> – <code>status = "Control"</code> /
+<code>color = (255, 0, 0)</code><br />
+Statustext und Farbmarkierung für die Control-Geste.</p>
+<p><strong>Zeile 134</strong> –
+<code>elif finger_status == [1, 1, 1, 0, 0]:</code><br />
+Daumen, Zeige- und Mittelfinger gestreckt – die
+<strong>Swish-Geste</strong>.</p>
+<p><strong>Zeilen 135–136</strong> – <code>status = "swish"</code> /
+<code>color = (255, 0, 0)</code><br />
+Statustext für die Swish-Geste.</p>
+<p><strong>Zeilen 137–139</strong> – <code>else: status = ""</code> /
+<code>color = (0, 0, 255)</code><br />
+Keine der definierten Gesten erkannt. Status bleibt leer, die Farbe
+wechselt zu Rot als visueller Hinweis darauf, dass keine gültige Geste
+vorliegt. Rot in BGR: <code>(0, 0, 255)</code>.</p>
+<p><strong>Zeilen 142–143</strong> –
+<code>cv2.putText(image, status, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, color, 2)</code><br />
+Der aktuelle Gestus-Name wird links oben in das Kamerabild eingeblendet.
+<code>(10, 30)</code> ist die Pixel-Position, <code>1</code> die
+Schriftgröße, <code>2</code> die Strichstärke.</p>
+<p><strong>Zeilen 144–145</strong> –
+<code>cv2.putText(image, f"Fingers: {finger_status}", (10, 60), ...)</code><br />
+Das vollständige Fingerstatus-Array wird direkt darunter angezeigt,
+beispielsweise <code>Fingers: [1, 1, 0, 0, 0]</code>. Dies ist hilfreich
+beim Testen neuer Gesten und macht das System transparent.</p>
+<hr />
+<h2 id="reflexion">4. Reflexion</h2>
+<h3 id="was-hat-am-meisten-gefordert">Was hat am meisten gefordert?</h3>
+<p>Die größte Herausforderung war die serielle Kommunikation zwischen
+dem Python-Programm auf dem Computer und dem ESP-32. Die Verbindung über
+USB funktioniert nicht immer sofort: Der richtige Port muss automatisch
+erkannt werden, der ESP-32 braucht nach dem Anschluss eine kurze
+Initialisierungszeit, und eventuell noch laufende Prozesse auf dem
+Mikrocontroller mussten per <code>Ctrl+C</code>-Signal gestoppt werden,
+bevor neue Befehle gesendet werden konnten. Das Debuggen dieser
+Verbindungsprobleme war zeitaufwändig, weil Fehler oft erst im laufenden
+Betrieb sichtbar wurden.</p>
+<p>Herausfordernd war außerdem die Daumen-Erkennung: Alle anderen Finger
+können über die Y-Koordinate erkannt werden (ist die Spitze höher als
+das Gelenk?), aber der Daumen steht seitlich ab und benötigt daher einen
+Vergleich über die X-Achse. Diesen Unterschied zu verstehen und korrekt
+umzusetzen hat einige Recherche erfordert.</p>
+<h3 id="was-hat-am-besten-gefallen">Was hat am besten gefallen?</h3>
+<p>Am meisten Spaß hat gemacht, die fertige Geste-zu-LED-Steuerung in
+Aktion zu sehen: Die LED reagiert flüssig und in Echtzeit auf die
+Handbewegungen, ohne dass irgendein Button gedrückt werden muss. Diese
+Art der unsichtbaren, berührungslosen Interaktion wirkt fast wie Magie –
+und genau das beschreibt der Projektname.</p>
+<p>Begeistert hat auch die Leistungsfähigkeit der MediaPipe-Bibliothek:
+Mit wenigen Zeilen Code lassen sich 21 Handpunkte in Echtzeit erkennen
+und verfolgen, was sonst komplexe Algorithmen erfordern würde. Das hat
+gezeigt, wie mächtig moderne Python-Bibliotheken sein können und wie
+viel sich damit mit vergleichsweise wenig Code umsetzen lässt.</p>
+<hr />
+<p><em>Abgabe: Moritz Mein – IF 10 WPII – Schm. – 12. Juni 2026</em></p>
+</body>
+</html>
